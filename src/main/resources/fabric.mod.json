@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "itemeditgui",
+	"version": "${version}",
+	"name": "ItemEdit GUI",
+	"description": "Графический редактор для серверной команды /ie (ItemEdit): названия и описания с цветами и градиентами, пиксель-арт голов игроков, модели PepeLand-пака, пресеты и массовое переименование предметов в сундуках.",
+	"authors": ["vadyanik"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.itemeditgui.ItemEditGui"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

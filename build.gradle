@@ -1,0 +1,64 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = 'itemedit-gui'
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = 'UTF-8'
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Client game test: opens every tab, emulates the ItemEdit plugin on the integrated server and
+// runs a mass rename on a barrel; screenshots go to build/tour (./gradlew runClientGameTest)
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "itemeditgui-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	jvmArgs "-Dtour.dir=" + layout.buildDirectory.dir("tour").get().asFile.absolutePath
+	// XWayland sometimes loses the Vulkan surface at startup here: TOUR_SDL_DRIVER=wayland
+	if (System.getenv("TOUR_SDL_DRIVER") != null) environment "SDL_VIDEO_DRIVER", System.getenv("TOUR_SDL_DRIVER")
+}
+
+// Real client (no gametest harness): -Ditemeditgui.selftest=<nick> renders the pixel-art tab for that
+// player's skin in every head mode and saves screenshots to build/selftest (./gradlew runSelftest)
+loom {
+	runs {
+		selftest {
+			client()
+			name = "Self test"
+			source sourceSets.gametest
+			vmArg "-Ditemeditgui.selftest=" + (System.getenv("SELFTEST_NICK") ?: "ban_word")
+			vmArg "-Ditemeditgui.selftestDir=" + layout.buildDirectory.dir("selftest").get().asFile.absolutePath
+			runDir "build/run/selftest"
+		}
+	}
+}

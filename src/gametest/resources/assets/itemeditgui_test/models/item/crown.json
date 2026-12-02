@@ -1,0 +1,11 @@
+{
+	"textures": {"gold": "minecraft:block/gold_block", "gem": "minecraft:block/redstone_block", "particle": "minecraft:block/gold_block"},
+	"elements": [
+		{"from": [2, 0, 2], "to": [14, 4, 14], "faces": {"north": {"texture": "#gold"}, "south": {"texture": "#gold"}, "east": {"texture": "#gold"}, "west": {"texture": "#gold"}, "up": {"texture": "#gold"}, "down": {"texture": "#gold"}}},
+		{"from": [2, 4, 2], "to": [5, 9, 5], "faces": {"north": {"texture": "#gold"}, "south": {"texture": "#gold"}, "east": {"texture": "#gold"}, "west": {"texture": "#gold"}, "up": {"texture": "#gem"}}},
+		{"from": [11, 4, 2], "to": [14, 9, 5], "faces": {"north": {"texture": "#gold"}, "south": {"texture": "#gold"}, "east": {"texture": "#gold"}, "west": {"texture": "#gold"}, "up": {"texture": "#gem"}}},
+		{"from": [2, 4, 11], "to": [5, 9, 14], "faces": {"north": {"texture": "#gold"}, "south": {"texture": "#gold"}, "east": {"texture": "#gold"}, "west": {"texture": "#gold"}, "up": {"texture": "#gem"}}},
+		{"from": [11, 4, 11], "to": [14, 9, 14], "faces": {"north": {"texture": "#gold"}, "south": {"texture": "#gold"}, "east": {"texture": "#gold"}, "west": {"texture": "#gold"}, "up": {"texture": "#gem"}}},
+		{"from": [6, 4, 6], "to": [10, 7, 10], "faces": {"north": {"texture": "#gem"}, "south": {"texture": "#gem"}, "east": {"texture": "#gem"}, "west": {"texture": "#gem"}, "up": {"texture": "#gem"}}}
+	]
+}
